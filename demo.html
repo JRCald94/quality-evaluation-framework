@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Quality Evaluation — Synthetic Demo</title>
+<style>*{box-sizing:border-box}body{font:15px/1.5 system-ui,sans-serif;background:#f4f7fb;color:#18263a;margin:0}main{max-width:960px;margin:auto;padding:30px 20px}h1{font-size:30px;line-height:1.2;margin:0 0 8px}h2{font-size:18px;margin-top:0}.note{color:#52667c;max-width:75ch}.panel{background:white;border:1px solid #d4e0ed;border-radius:12px;padding:20px;margin:18px 0}.row{display:flex;gap:12px;flex-wrap:wrap;align-items:end}.row>label{flex:1;min-width:160px}label{display:block;font-weight:650}input,select,button,textarea{font:inherit;padding:10px;border:1px solid #a7b8ca;border-radius:7px;width:100%;margin-top:4px}button{width:auto;background:#224e7b;color:white;cursor:pointer;font-weight:650}button:disabled{opacity:.5;cursor:not-allowed}table{border-collapse:collapse;width:100%;font-size:14px}th,td{text-align:left;padding:10px;border-bottom:1px solid #dce5ef}th{background:#f0f5fa}.scroll{overflow:auto}.metric{flex:1;background:#eaf1f8;border-radius:8px;padding:14px;min-width:120px}.metric strong{display:block;font-size:25px}.status{font-weight:650;color:#285336}.warn{color:#973a25}textarea{width:100%;min-height:125px}small{color:#52667c}code{white-space:pre-wrap}pre{white-space:pre-wrap;overflow:auto;background:#eaf1f8;padding:12px;border-radius:8px}</style>
+</head>
+<body>
+<main>
+<h1>Quality evaluation dashboard</h1>
+<p class="note">Independent AI-assisted portfolio demonstration. All records are fictional. Role switching illustrates scope requirements; browser-side filtering is NOT authentication or production access control. No network requests are made.</p>
+<div class="panel">
+<h2>View configuration</h2>
+<div class="row">
+<label>Simulated user<select id="role">
+<option value="A01">Agent A01 — own records</option>
+<option value="A02">Agent A02 — own records</option>
+<option value="North">Manager — North team</option>
+<option value="QA">QA — all teams</option>
+</select>
+</label>
+<label>Department<select id="dept">
+<option value="All">All departments</option>
+<option>Support</option>
+<option>Sales</option>
+</select>
+</label>
+<label>Month<select id="period">
+<option value="All">All months</option>
+<option>2026-10</option>
+<option>2026-11</option>
+</select>
+</label>
+</div>
+</div>
+<div class="panel">
+<h2>Performance overview</h2>
+<div class="row" id="metrics">
+</div>
+<h3>Defect distribution</h3>
+<div id="defects">
+</div>
+</div>
+<div class="panel">
+<h2>Audit history</h2>
+<div class="scroll">
+<table>
+<thead>
+<tr>
+<th>ID</th>
+<th>Agent</th>
+<th>Team</th>
+<th>Department</th>
+<th>Date</th>
+<th>Score</th>
+<th>Defect</th>
+</tr>
+</thead>
+<tbody id="rows">
+</tbody>
+</table>
+</div>
+<p id="empty" class="note" role="status">
+</p>
+</div>
+<div class="panel">
+<h2>Coaching prompt</h2>
+<p class="note">Derived from the current filtered view. Copy into an authorized AI tool if appropriate; no AI service or private data is connected.</p>
+<textarea id="prompt" readonly aria-label="Generated coaching prompt">
+</textarea>
+</div>
+</main>
+<script>const audits=[['Q01','A01','North','Support','2026-10-05',90,'Documentation'],['Q02','A01','North','Support','2026-10-24',100,'None'],['Q03','A01','North','Support','2026-11-04',80,'Verification'],['Q04','A01','North','Support','2026-11-20',95,'Documentation'],['Q05','A02','North','Sales','2026-10-08',85,'Clarity'],['Q06','A02','North','Sales','2026-11-10',100,'None'],['Q07','A02','North','Sales','2026-11-25',90,'Clarity'],['Q08','A03','South','Support','2026-10-12',75,'Verification'],['Q09','A03','South','Support','2026-11-14',95,'Documentation'],['Q10','A04','South','Sales','2026-10-14',100,'None'],['Q11','A04','South','Sales','2026-11-15',80,'Clarity'],['Q12','A04','South','Sales','2026-11-24',90,'Documentation']];const byId=id=>document.getElementById(id);function scoped(role,dept,period){const seen=new Set();return audits.filter(r=>{if(seen.has(r[0]))return false;seen.add(r[0]);return (role==='QA'||role===r[1]||role===r[2])&&(dept==='All'||dept===r[3])&&(period==='All'||r[4].startsWith(period))})}function render(){const rows=scoped(byId('role').value,byId('dept').value,byId('period').value);const n=rows.length;const avg=n?(rows.reduce((s,r)=>s+r[5],0)/n).toFixed(1)+'%':'—';const pass=n?(100*rows.filter(r=>r[5]>=90).length/n).toFixed(1)+'%':'—';byId('metrics').replaceChildren();[['Evaluations',n],['Average score',avg],['At least 90%',pass]].forEach(([label,value])=>{const el=document.createElement('div');el.className='metric';const a=document.createElement('strong');a.textContent=value;el.append(a,document.createTextNode(label));byId('metrics').append(el)});byId('rows').replaceChildren();let counts={};rows.forEach(r=>{const tr=document.createElement('tr');r.forEach((v,i)=>{const td=document.createElement('td');td.textContent=i===5?v+'%':v;tr.append(td)});byId('rows').append(tr);if(r[6]!=='None')counts[r[6]]=(counts[r[6]]||0)+1});byId('empty').textContent=n?'Showing '+n+' fictional evaluations.':'No matching evaluations; percentages are not calculated.';const summary=Object.entries(counts).sort((a,b)=>b[1]-a[1]).map(([k,v])=>k+': '+v).join(' | ');byId('defects').textContent=summary||'No defects in the filtered sample';byId('prompt').value=n?'Analyze this fictional audit aggregate: '+n+' evaluations, average score '+avg+', at least 90% '+pass+', reported defect counts: '+(summary||'none')+'. Identify observed strengths and opportunities. Distinguish observations from recommendations; do not invent causes, events or individual details. Propose two measurable coaching steps.':'No authorized records are available for a prompt.'}['role','dept','period'].forEach(id=>byId(id).addEventListener('change',render));render();</script>
+</body>
+</html>
