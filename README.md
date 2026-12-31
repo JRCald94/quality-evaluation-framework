@@ -2,8 +2,6 @@
 
 **Anonymized professional case studies | Functional design, QA, reporting and AI enablement**
 
-This repository describes documented professional work at a high level and uses independent, fictional examples for demonstration. No employer or client code, data, forms, policy text, credentials or screenshots are included.
-
 ## 1. Department-specific quality portals and AI-assisted coaching
 **Challenge:** individual audit messages did not provide a consolidated view of quality performance. Different departments needed distinct metrics and role-appropriate tools.
 
@@ -34,20 +32,21 @@ This repository describes documented professional work at a high level and uses 
 | Coaching | Authorized aggregate, observed opportunities, next steps |
 | Report | Group, period, count, average score, defect distribution |
 
-A reference aggregation pipeline would validate records, reject duplicate IDs, enforce authorized scope, calculate metrics, and then build a report. Coaching prompts should distinguish observations from suggestions and avoid unsupported conclusions.
+The reference pipeline validates records, rejects duplicate IDs, filters by authorized scope and calculates report metrics. Coaching prompts should distinguish observations from suggestions and avoid unsupported conclusions.
 
 ## Acceptance criteria
 | Test case | Expected behavior |
 |---|---|
-| Agent requests another agent's audit | Access denied in the actual authorization layer. |
+| Agent requests another agent's audit | Reject the request at the authorization layer. |
 | Duplicate audit ID | Reject or flag before aggregation. |
-| Empty sample | Display no-data state; do not produce misleading percentages. |
+| Empty sample | Display a no-data state. |
 | Department filter | Apply only the relevant evaluation criteria. |
-| Coaching prompt | Uses authorized aggregate information and does not invent results. |
+| Coaching prompt | Uses authorized aggregate information. |
 | Trend report | Counts, denominators and time windows remain visible. |
 
 ## Tools and contribution
 Professional work used spreadsheet tools, dynamic HTML interfaces and Google Apps Script with AI-assisted implementation. My core role was requirements definition, solution design, functional validation and operational integration.
 
-## Public demonstration
-The independent reference model is intentionally simplified and uses entirely fictional audit records. It is not a reproduction of the original enterprise system or production security architecture.
+## [Demo](demo.html)
+
+Download and open the HTML file to explore fictional audits, role-based views, department filters, defect counts and coaching prompts.
