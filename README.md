@@ -9,12 +9,14 @@
 
 **Design requirements:** agents can view their own results only; managers receive an appropriate team view; aggregate reports support trend analysis; coaching prompts use authorized information and remain advisory.
 
-## 2. Quality audit and reporting automation
+## 2. [Turbo Forms — Quality audit and reporting automation](case-studies/turbo-forms.md)
 **Challenge:** conventional evaluation forms involved redundant steps and recurring manual report compilation.
 
 **Contribution:** designed AI-assisted dynamic forms, spreadsheet logic, and scheduled data integration workflows. Reduced audit processing time by approximately 50%. Automated recurring QA reporting within two weeks and saved approximately 6–13 minutes per report.
 
 **Design requirements:** conditionally display relevant fields; validate required data; avoid duplicate records; preserve reviewability; transfer only the required information to the corresponding reporting destination.
+
+[Read the full Turbo Forms case study](case-studies/turbo-forms.md) — five diagrams covering before-and-after workflows, feasibility testing, functional architecture, data validation and AI-assisted development, plus measured outcomes and design trade-offs.
 
 ## 3. Global defect tracking and root cause analysis
 **Challenge:** teams and sites needed consolidated defect data to identify recurring patterns and prioritize investigations.
